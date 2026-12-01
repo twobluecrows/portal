@@ -11,8 +11,9 @@ Building instructions (currently only Windows is supported):
 
 ### Enhancements
 
-- Readded floor reportals (`portal_base2d.cpp`, [L1550](https://github.com/hablethedev/portal/blob/main/game/server/portal/portal_base2d.cpp#L1550))
+- Readded floor reportals (`portal_base2d.cpp`, [L1550](https://github.com/twobluecrows/portal/blob/main/game/server/portal/portal_base2d.cpp#L1550))
 
 ### Errors
 
 If you encounter a pretty big error, like, multiple lines, along the lines of "The command "call" ...", then don't worry, it *should* still work fine.
+To fix it, you can add `portal2/bin/gc` in your `game` folder.

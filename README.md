@@ -1,6 +1,7 @@
-## Portal 2: Hazel's Edition - Source tree
+## Portal 2: Enhanced Edition
 
-Building instructions (currently only Windows is supported):
+### Building
+To build, follow these instructions (currently only Windows is supported):
 1. Install Visual Studio 2010 SP1 and DirectX 9 SDK
 2. Clone this repository and run `build_portal2.bat`
 

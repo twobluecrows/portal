@@ -1,5 +1,7 @@
 ## Portal 2: Enhanced Edition
 
+This is a "firm fork" of [hablethedev/portal](https://github.com/hablethedev/portal). Think of it as a hard fork, occasionally taking patches from the original repo.
+
 ### Building
 To build, follow these instructions (currently only Windows is supported):
 1. Install Visual Studio 2010 SP1 and DirectX 9 SDK

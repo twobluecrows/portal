@@ -758,7 +758,7 @@ void CPortalGameMovement::AirMove( void )
 	//
 	if ( mv->m_vecVelocity[ 0 ] * mv->m_vecVelocity[ 0 ] + mv->m_vecVelocity[ 1 ] * mv->m_vecVelocity[ 1 ] > MIN_FLING_SPEED * MIN_FLING_SPEED && !p2ee_bhopping.GetBool() )
 	{
-		/*if ( mv->m_vecVelocity[ 0 ] > MIN_FLING_SPEED * 0.5f && wishdir[ 0 ] < 0.0f )
+		if ( mv->m_vecVelocity[ 0 ] > MIN_FLING_SPEED * 0.5f && wishdir[ 0 ] < 0.0f )
 			wishdir[ 0 ] = 0.0f;
 		else if ( mv->m_vecVelocity[ 0 ] < -MIN_FLING_SPEED * 0.5f && wishdir[ 0 ] > 0.0f )
 			wishdir[ 0 ] = 0.0f;
@@ -766,7 +766,7 @@ void CPortalGameMovement::AirMove( void )
 		if ( mv->m_vecVelocity[ 1 ] > MIN_FLING_SPEED * 0.5f && wishdir[ 1 ] < 0.0f )
 			wishdir[ 1 ] = 0.0f;
 		else if ( mv->m_vecVelocity[ 1 ] < -MIN_FLING_SPEED * 0.5f && wishdir[ 1 ] > 0.0f )
-			wishdir[ 1 ] = 0.0f;*/ // HAZEL - Bhopping
+			wishdir[ 1 ] = 0.0f; // HAZEL - Bhopping
 	}
 
 	//

@@ -41,6 +41,7 @@
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
+#include "enhanced.h"
 
 ConVar sv_player_trace_through_portals("sv_player_trace_through_portals", "1", FCVAR_REPLICATED | FCVAR_CHEAT, "Causes player movement traces to trace through portals." );
 ConVar sv_player_funnel_into_portals("sv_player_funnel_into_portals", "1", FCVAR_REPLICATED, "Causes the player to auto correct toward the center of floor portals." ); 
@@ -638,7 +639,7 @@ void CPortalGameMovement::AirAccelerate( Vector& wishdir, float wishspeed, float
 		return;
 
 	// Cap speed
-	if (wishspd > 60.0f)
+	if (wishspd > 60.0f && !p2ee_bhopping.GetBool()) // HAZEL - Bhopping
 		wishspd = 60.0f;
 
 	// Determine veer amount
@@ -755,9 +756,9 @@ void CPortalGameMovement::AirMove( void )
 	//
 	// Don't let the player screw their fling because of adjusting into a floor portal
 	//
-	if ( mv->m_vecVelocity[ 0 ] * mv->m_vecVelocity[ 0 ] + mv->m_vecVelocity[ 1 ] * mv->m_vecVelocity[ 1 ] > MIN_FLING_SPEED * MIN_FLING_SPEED )
+	if ( mv->m_vecVelocity[ 0 ] * mv->m_vecVelocity[ 0 ] + mv->m_vecVelocity[ 1 ] * mv->m_vecVelocity[ 1 ] > MIN_FLING_SPEED * MIN_FLING_SPEED && !p2ee_bhopping.GetBool() )
 	{
-		if ( mv->m_vecVelocity[ 0 ] > MIN_FLING_SPEED * 0.5f && wishdir[ 0 ] < 0.0f )
+		/*if ( mv->m_vecVelocity[ 0 ] > MIN_FLING_SPEED * 0.5f && wishdir[ 0 ] < 0.0f )
 			wishdir[ 0 ] = 0.0f;
 		else if ( mv->m_vecVelocity[ 0 ] < -MIN_FLING_SPEED * 0.5f && wishdir[ 0 ] > 0.0f )
 			wishdir[ 0 ] = 0.0f;
@@ -765,7 +766,7 @@ void CPortalGameMovement::AirMove( void )
 		if ( mv->m_vecVelocity[ 1 ] > MIN_FLING_SPEED * 0.5f && wishdir[ 1 ] < 0.0f )
 			wishdir[ 1 ] = 0.0f;
 		else if ( mv->m_vecVelocity[ 1 ] < -MIN_FLING_SPEED * 0.5f && wishdir[ 1 ] > 0.0f )
-			wishdir[ 1 ] = 0.0f;
+			wishdir[ 1 ] = 0.0f;*/ // HAZEL - Bhopping
 	}
 
 	//
@@ -791,10 +792,10 @@ void CPortalGameMovement::AirMove( void )
 	float targetSpeed = VectorNormalize(wishdir);
 
 	// Clamp to server defined max speed
-	if ( targetSpeed != 0 && (targetSpeed > mv->m_flMaxSpeed) )
+	if ( targetSpeed != 0 && (targetSpeed > mv->m_flMaxSpeed) && !p2ee_bhopping.GetBool() )
 	{
-		VectorScale(targetVel, mv->m_flMaxSpeed/targetSpeed, targetVel);
-		targetSpeed = mv->m_flMaxSpeed;
+		//VectorScale(targetVel, mv->m_flMaxSpeed/targetSpeed, targetVel); // HAZEL - Bhopping
+		//targetSpeed = mv->m_flMaxSpeed; // HAZEL - Bhopping
 	}
 
 	AirAccelerate( wishdir, targetSpeed, sv_paintairacceleration.GetFloat() );

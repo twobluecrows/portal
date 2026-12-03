@@ -1008,7 +1008,7 @@ void CPropWeightedCube::OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPicku
 		if ( pPlayer )
 		{
 			// Force a cool-down on the +USE key after a successful grab
-			pPlayer->SetUseKeyCooldownTime( p2ee_cube_pickup_delay.GetFloat() ); // HAZEL - Allow picking up cubes faster (convar)
+			pPlayer->SetUseKeyCooldownTime( p2ee_cube_drop_delay.GetFloat() ); // HAZEL - Allow picking up cubes faster (convar)
 		}
 	}
 

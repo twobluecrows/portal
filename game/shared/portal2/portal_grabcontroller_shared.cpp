@@ -930,7 +930,7 @@ bool CGrabController::DetachEntity( bool bClearVelocity )
 			// Also, restore the original collision group
 			pEntity->SetCollisionGroup( m_prePickupCollisionGroup );
 
-			// HAZEL - Evil FCPS to get the player out in case the prop climb happened  BEGIN
+			// HAZEL - HACK: Evil FCPS to get the player out in case the prop climb happened  BEGIN
 			if (pPortalPlayer && p2ee_pickup_below.GetBool()) {
 				// Lazy route but damn if it isn't the easiest
 				UTIL_FindClosestPassableSpace(pPortalPlayer,Vector(0,0,1),MASK_PLAYERSOLID);

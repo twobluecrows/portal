@@ -23,6 +23,7 @@
 #include "trigger_portal_cleanser.h"
 #include "portal_mp_gamerules.h"
 #include "cvisibilitymonitor.h"
+#include "enhanced.h"
 
 ConVar reflector_cube_disabled_think_rate( "reflector_cube_disabled_think_rate", "0.1f", FCVAR_DEVELOPMENTONLY, "The rate at which the cube should think when it is disabled." );
 ConVar reflector_cube_disabled_nudge_time( "reflector_cube_disabled_nudge_time", "0.5f", FCVAR_DEVELOPMENTONLY, "The amount of time the cube needs to be touched before it gets enabled again." );
@@ -1007,7 +1008,7 @@ void CPropWeightedCube::OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPicku
 		if ( pPlayer )
 		{
 			// Force a cool-down on the +USE key after a successful grab
-			pPlayer->SetUseKeyCooldownTime( 0.5f );
+			pPlayer->SetUseKeyCooldownTime( p2ee_cube_pickup_delay.GetFloat() ); // HAZEL - Allow picking up cubes faster (convar)
 		}
 	}
 

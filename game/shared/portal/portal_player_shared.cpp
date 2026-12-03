@@ -94,6 +94,7 @@ extern int TrainSpeed(int iSpeed, int iMax);
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
+#include "enhanced.h"
 
 #define TLK_PLAYER_PICKED_UP_ITEM "TLK_PLAYER_PICKED_UP_ITEM"
 
@@ -1022,7 +1023,7 @@ void CPortal_Player::ForceDropOfCarriedPhysObjects( CBaseEntity *pOnlyIfHoldingT
 void CPortal_Player::PickupObject(CBaseEntity *pObject, bool bLimitMassAndSize )
 {
 	// can't pick up what you're standing on
-	if ( GetGroundEntity() == pObject )
+	if ( GetGroundEntity() == pObject && !p2ee_pickup_below.GetBool() ) // HAZEL - Allow picking up below
 		return;
 
 
@@ -1094,7 +1095,7 @@ void CPortal_Player::PollForUseEntity( bool bBasicUse, CBaseEntity **ppUseEnt, C
 	pSendEntity = m_hUseEntToSend.Get();
 #endif
 
-	if ( !m_bIsHoldingSomething && !pSendEntity && gpGlobals->curtime > m_flAutoGrabLockOutTime + 1.0f )
+	if ( !m_bIsHoldingSomething && !pSendEntity && gpGlobals->curtime > m_flAutoGrabLockOutTime + p2ee_pickup_delay.GetFloat() )// hazel
 	{
 		// We're not preventing new grabs... check the auto grab state
 

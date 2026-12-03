@@ -27,6 +27,7 @@ typedef C_NPC_Portal_FloorTurret CNPC_Portal_FloorTurret;
 #include "prop_weightedcube.h"
 #include "npc_portal_turret_floor.h"
 #endif // CLIENT_DLL
+#include "enhanced.h"
 
 bool TestIntersectionVsHeldObjectCollide( CBaseEntity *pHeldObject, Vector vHeldObjectTestOrigin, CBaseEntity *pOther );
 
@@ -923,11 +924,18 @@ bool CGrabController::DetachEntity( bool bClearVelocity )
 			if ( pPortalPlayer && !pPortalPlayer->m_bSilentDropAndPickup && !pPortalPlayer->IsForcingDrop() )
 			{
 				if ( TestIntersectionVsHeldObjectCollide( pEntity, pEntity->GetAbsOrigin(), m_hHoldingPlayer.Get() ) )
-					return false;
+					if ( !p2ee_pickup_below.GetBool() ) { return false; } // HAZEL - Allow prop climbing/pickup below/etc
 			}
 
 			// Also, restore the original collision group
 			pEntity->SetCollisionGroup( m_prePickupCollisionGroup );
+
+			// HAZEL - Evil FCPS to get the player out in case the prop climb happened  BEGIN
+			if (pPortalPlayer && p2ee_pickup_below.GetBool()) {
+				// Lazy route but damn if it isn't the easiest
+				UTIL_FindClosestPassableSpace(pPortalPlayer,Vector(0,0,1),MASK_PLAYERSOLID);
+			}
+			// HAZEL - Evil FCPS to get the player out in case the prop climb happened    END
 		}
 
 		// Restore the LS blocking state
@@ -1568,7 +1576,7 @@ bool CGrabController::UpdateObject( CBasePlayer *pPlayer, float flError, bool bI
 	QAngle playerAngles = pPlayer->EyeAngles();
 
 	float pitch = AngleDistance(playerAngles.x,0);
-	if( !m_bAllowObjectOverhead )
+	if( !m_bAllowObjectOverhead && !p2ee_pickup_below.GetBool() ) // HAZEL - Allow prop climbing/pickup below/etc
 	{
 		playerAngles.x = clamp( pitch, -75, 75 );
 	}

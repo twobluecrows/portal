@@ -30,6 +30,14 @@
 // This enables the l4d style of culling all cvars that are not marked FCVAR_RELEASE :
 // #define CULL_ALL_CVARS_NOT_FCVAR_RELEASE
 
+// HAZEL - Enhanced - helper to check if a cvar can be enabled (ie it has FCVAR_CHEAT and we're not in cheat mode)
+static bool Enhanced_IsCheatRestricted( ConVar *var )
+{
+	if ( !var->IsFlagSet( FCVAR_CHEAT ) || !g_pCVar ) { return false; }
+
+	ConVar *svCheats = g_pCVar->FindVar("sv_cheats");
+	return svCheats && !svCheats->GetBool();
+}
 
 
 //-----------------------------------------------------------------------------
@@ -845,16 +853,10 @@ bool ConVar::InternalSetColorFromString( const char *value )
 void ConVar::InternalSetValue( const char *value )
 {
 	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT  BEGIN
-	if (IsFlagSet(FCVAR_CHEAT))
+	if ( Enhanced_IsCheatRestricted( this ) && Q_strcmp( value, m_pszDefaultValue ) != 0 )
 	{
-		ConVar *svCheats = g_pCVar->FindVar("sv_cheats");
-		if (svCheats && !svCheats->GetBool())
-		{	
-			if (Q_strcmp(m_Value.m_pszString, value) != 0) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
-				Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
-			}
-
-			return;
+		if (Q_strcmp(m_Value.m_pszString, value) != 0) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
+			Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
 		}
 	}
 	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT    END
@@ -911,21 +913,6 @@ void ConVar::InternalSetValue( const char *value )
 //-----------------------------------------------------------------------------
 void ConVar::ChangeStringValue( const char *tempVal, float flOldValue )
 {
-	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT  BEGIN
-	if (IsFlagSet(FCVAR_CHEAT))
-	{
-		ConVar *svCheats = g_pCVar->FindVar("sv_cheats");
-		if (svCheats && !svCheats->GetBool())
-		{	
-			if (Q_strcmp(m_Value.m_pszString, value) != 0) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
-				Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
-			}
-
-			return;
-		}
-	}
-	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT    END
-
 	Assert( !( m_nFlags & FCVAR_NEVER_AS_STRING ) );
 
  	char* pszOldValue = (char*)stackalloc( m_Value.m_StringLength );
@@ -989,16 +976,10 @@ bool ConVar::ClampValue( float& value )
 void ConVar::InternalSetFloatValue( float fNewValue )
 {
 	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT  BEGIN
-	if (IsFlagSet(FCVAR_CHEAT))
+	if ( Enhanced_IsCheatRestricted( this ) && fNewValue != (float)atof(m_pszDefaultValue) )
 	{
-		ConVar *svCheats = g_pCVar->FindVar("sv_cheats");
-		if (svCheats && !svCheats->GetBool())
-		{	
-			if (Q_strcmp(m_Value.m_pszString, value) != 0) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
-				Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
-			}
-
-			return;
+		if ( fNewValue != m_Value.m_fValue ) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
+			Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
 		}
 	}
 	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT    END
@@ -1044,16 +1025,10 @@ void ConVar::InternalSetFloatValue( float fNewValue )
 void ConVar::InternalSetIntValue( int nValue )
 {
 	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT  BEGIN
-	if (IsFlagSet(FCVAR_CHEAT))
+	if ( Enhanced_IsCheatRestricted( this ) && nValue != (float)atof(m_pszDefaultValue) )
 	{
-		ConVar *svCheats = g_pCVar->FindVar("sv_cheats");
-		if (svCheats && !svCheats->GetBool())
-		{	
-			if (Q_strcmp(m_Value.m_pszString, value) != 0) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
-				Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
-			}
-
-			return;
+		if ( nValue != m_Value.m_nValue ) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
+			Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
 		}
 	}
 	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT    END
@@ -1102,16 +1077,10 @@ void ConVar::InternalSetIntValue( int nValue )
 void ConVar::InternalSetColorValue( Color value )
 {
 	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT  BEGIN
-	if (IsFlagSet(FCVAR_CHEAT))
+	if ( Enhanced_IsCheatRestricted( this ) )
 	{
-		ConVar *svCheats = g_pCVar->FindVar("sv_cheats");
-		if (svCheats && !svCheats->GetBool())
-		{	
-			if (Q_strcmp(m_Value.m_pszString, value) != 0) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
-				Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
-			}
-
-			return;
+		if ( value.GetRawColor() != m_Value.m_nValue ) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
+			Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
 		}
 	}
 	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT    END

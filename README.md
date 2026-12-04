@@ -15,6 +15,10 @@ To build, follow these instructions (currently only Windows is supported):
 ### Enhancements
 
 - Readded floor reportals (`portal_base2d.cpp`, [L1550](https://github.com/twobluecrows/portal/blob/main/game/server/portal/portal_base2d.cpp#L1550))
+- Fix FCVAR_CHEAT for convars (`convar.cpp`, [L847](https://github.com/twobluecrows/portal/blob/main/tier1/convar.cpp#L847))
+- Bhopping (`portal_gamemovement.cpp`, [L642](https://github.com/twobluecrows/portal/blob//game/shared/portal/portal_gamemovement.cpp#L642) and [others](https://github.com/twobluecrows/portal/commit/0b61e1b52e89ccbdc8c7d1ae47551036498e366d))
+- (Janky) prop pickup/placement below you and faster drop of cubes ([Commit](https://github.com/twobluecrows/portal/commit/5ca37c7861311b3267626e610859f67f530050fa))
+- Convars to control most stuff ([list](https://github.com/twobluecrows/portal/blob/main/public/enhanced.h), [detailed](https://github.com/twobluecrows/portal/blob/main/game/shared/enhanced.cpp)
 
 ### Errors
 

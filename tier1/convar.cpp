@@ -22,6 +22,7 @@
 #include "xbox/xbox_console.h"
 #endif
 #include "tier0/memdbgon.h"
+#include "interfaces/interfaces.h"
 
 
 // Comment this out when we release.
@@ -843,6 +844,21 @@ bool ConVar::InternalSetColorFromString( const char *value )
 //-----------------------------------------------------------------------------
 void ConVar::InternalSetValue( const char *value )
 {
+	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT  BEGIN
+	if (IsFlagSet(FCVAR_CHEAT))
+	{
+		ConVar *svCheats = g_pCVar->FindVar("sv_cheats");
+		if (svCheats && !svCheats->GetBool())
+		{	
+			if (Q_strcmp(m_Value.m_pszString, value) != 0) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
+				Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
+			}
+
+			return;
+		}
+	}
+	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT    END
+
 	if ( IsFlagSet( FCVAR_MATERIAL_THREAD_MASK ) )
 	{
 		if ( g_pCVar && !g_pCVar->IsMaterialThreadSetAllowed() )
@@ -895,6 +911,21 @@ void ConVar::InternalSetValue( const char *value )
 //-----------------------------------------------------------------------------
 void ConVar::ChangeStringValue( const char *tempVal, float flOldValue )
 {
+	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT  BEGIN
+	if (IsFlagSet(FCVAR_CHEAT))
+	{
+		ConVar *svCheats = g_pCVar->FindVar("sv_cheats");
+		if (svCheats && !svCheats->GetBool())
+		{	
+			if (Q_strcmp(m_Value.m_pszString, value) != 0) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
+				Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
+			}
+
+			return;
+		}
+	}
+	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT    END
+
 	Assert( !( m_nFlags & FCVAR_NEVER_AS_STRING ) );
 
  	char* pszOldValue = (char*)stackalloc( m_Value.m_StringLength );
@@ -957,6 +988,21 @@ bool ConVar::ClampValue( float& value )
 //-----------------------------------------------------------------------------
 void ConVar::InternalSetFloatValue( float fNewValue )
 {
+	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT  BEGIN
+	if (IsFlagSet(FCVAR_CHEAT))
+	{
+		ConVar *svCheats = g_pCVar->FindVar("sv_cheats");
+		if (svCheats && !svCheats->GetBool())
+		{	
+			if (Q_strcmp(m_Value.m_pszString, value) != 0) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
+				Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
+			}
+
+			return;
+		}
+	}
+	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT    END
+
 	if ( fNewValue == m_Value.m_fValue )
 		return;
 
@@ -997,6 +1043,21 @@ void ConVar::InternalSetFloatValue( float fNewValue )
 //-----------------------------------------------------------------------------
 void ConVar::InternalSetIntValue( int nValue )
 {
+	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT  BEGIN
+	if (IsFlagSet(FCVAR_CHEAT))
+	{
+		ConVar *svCheats = g_pCVar->FindVar("sv_cheats");
+		if (svCheats && !svCheats->GetBool())
+		{	
+			if (Q_strcmp(m_Value.m_pszString, value) != 0) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
+				Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
+			}
+
+			return;
+		}
+	}
+	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT    END
+
 	if ( nValue == m_Value.m_nValue )
 		return;
 
@@ -1040,6 +1101,21 @@ void ConVar::InternalSetIntValue( int nValue )
 //-----------------------------------------------------------------------------
 void ConVar::InternalSetColorValue( Color value )
 {
+	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT  BEGIN
+	if (IsFlagSet(FCVAR_CHEAT))
+	{
+		ConVar *svCheats = g_pCVar->FindVar("sv_cheats");
+		if (svCheats && !svCheats->GetBool())
+		{	
+			if (Q_strcmp(m_Value.m_pszString, value) != 0) { // Fixes console spam caused by this when stuff is called a lotttt (default_fov)
+				Warning("%s is a cheat convar, need sv_cheats 1\n", GetName());
+			}
+
+			return;
+		}
+	}
+	// HAZEL - Fix the devs forgetting to pay attention to and respect FCVAR_CHEAT    END
+
 	// Stuff color values into an int
 	int nValue;
 
